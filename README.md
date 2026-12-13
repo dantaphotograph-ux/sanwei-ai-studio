@@ -1,40 +1,54 @@
 # SANWEI AI STUDIO
 
-SANWEI AI STUDIO 是一款 Windows 版 Photoshop AI 修图插件。可以从画布选区发起生成、调用 RunningHub 或 ComfyUI 工作流，在任务页预览结果并放回 Photoshop 图层。分享版内置 210 个提示词预设。
+SANWEI AI STUDIO 是一款 Windows 版 Photoshop AI 修图插件。可以从画布选区发起生成、调用 RunningHub 或 ComfyUI 工作流，在任务页预览结果并放回 Photoshop 图层，同时内置原生 C++ 加速的「一键中性灰 · 光影强化 · 全局统一肤色」动作组。分享版内置 210 个提示词预设。
 
-**[下载最新版 Windows x64 安装包（v0.2.26 · 苹果视觉风格 & 性能全面优化版）](https://github.com/dantaphotograph-ux/sanwei-ai-studio/releases/download/v0.2.26/SANWEI-AI-STUDIO-v0.2.26-Share-Windows.zip)**。也可以打开[最新发布页](https://github.com/dantaphotograph-ux/sanwei-ai-studio/releases/latest)，在 Assets 中下载文件名以 **Share-Windows.zip** 结尾的附件。
+**[下载最新版 Windows x64 安装包（v0.2.27 · 内置一键中性灰/统一肤色 + 焦点/边缘灰线/缓存全面修复与提速版）](https://github.com/dantaphotograph-ux/sanwei-ai-studio/releases/download/v0.2.27/SANWEI-AI-STUDIO-v0.2.27-Share-Windows.zip)**。也可以打开[最新发布页](https://github.com/dantaphotograph-ux/sanwei-ai-studio/releases/latest)，在 Assets 中下载文件名以 **Share-Windows.zip** 结尾的附件。
 
 ## 安装
 
 需要 Windows x64、Photoshop 26.0 或更高版本、Adobe Creative Cloud 桌面应用及 Microsoft Edge WebView2 Runtime。
 
 1. 保存文档并完全退出 Photoshop。
-2. 将下载的 ZIP 完整解压到一个文件夹，双击其中的 `SANWEI-AI-STUDIO-v0.2.26-Share-Windows.ccx`，通过 Creative Cloud 桌面应用完成安装。
+2. 将下载的 ZIP 完整解压到一个文件夹，双击其中的 `SANWEI-AI-STUDIO-v0.2.27-Share-Windows.ccx`，通过 Creative Cloud 桌面应用完成安装。
 3. 如果双击 CCX 没有打开安装器，右键同一文件夹里的 `install-windows.bat`，选择“以管理员身份运行”。如果提示找不到 Adobe 安装组件，请先修复 Creative Cloud 桌面应用。
 4. 重新打开 Photoshop。点击 SANWEI 竖条即可展开浮窗，按住竖条字母区域可以拖动。若未看到竖条，在“增效工具”菜单中打开 **SANWEI AI STUDIO 分享版**。
 
 ## 第一次使用
 
 - **生图平台**。进入“设置 → 接口连接”，添加你自己的服务商连接和 API Key，选择模型。打开图片并在画布上建立选区，在“生成”页输入提示词或选择预设，设置分辨率和张数，点击“开始生成”。
-- **RunningHub**。选择 RunningHub 和对应站点，填入自己的 API Key，在“设置 → RunningHub 工作流管理”添加工作流。在“生成”页选择工作流并检查图像输入来源，然后运行。
+- **RunningHub**。选择 RunningHub 和对应站点，填入对应站点的 API Key，在“设置 → RunningHub 工作流管理”添加工作流。在“生成”页选择工作流并检查图像输入来源，然后运行。
 - **ComfyUI**。先启动自己的 ComfyUI 服务并在其中保存工作流。在插件中选择 ComfyUI，填入服务实际使用的地址和端口，连接并在设置里的工作流管理中同步。回到生成页，选择工作流、填写节点参数并运行。
-- **查看结果**。打开“任务”页，点击缩略图预览，点击“放回 PS”写入文档。启用自动回传后，结果会按设置放回原文档。任务卡的“详情”可以查看提示词、费用说明和阶段记录。
+- **一键中性灰 · 统一肤色**。切到“动作组”页首栏，先在 Photoshop 画布上建立选区，选择默认图层不透明度（50% / 75% / 100%），一键生成无损的「微观匀光」「光影强化」或「统一肤色」图层。
+- **查看结果**。打开“任务”页，点击缩略图预览（支持 `← / →` 切图、`Ctrl+Enter` 直接回传、`Esc` 关闭），点击“放回 PS”写入文档。
+
+## v0.2.27 更新内容（相比 v0.2.26）
+
+### 1. 动作组内置原生 C++「一键中性灰 · 统一肤色」（置顶首栏）
+- 将蛋挞 v1.21.0 原生 C++ 引擎完整融合进插件原生扩展（零 JS 降级、8/16 位无损支持），在「动作组」第一栏提供 **微观匀光（柔光）**、**光影强化（叠加）**、**统一肤色（Oklab 全局统一肤色 + 频率分离 100% 保留毛孔，非皮肤区域自动透明）** 三个一键模式。
+- 新增默认图层不透明度快捷档位（**50% / 75% / 100%**，自动记忆上次选择）。
+
+### 2. 彻底修复反向蒙版灰线、浮窗抢焦点与多项稳定性 Bug
+- **消除回传反选蒙版边缘灰线**：升级 `adaptive-alignment.js` 两级中性灰边条检测与裁切，并在回传置入后自动栅格化裁除超出选区的溢出像素；纯矩形无羽化选区改用纯白 `revealAll` 蒙版，反向蒙版（`Ctrl+I`）彻底杜绝边缘灰线或黑边泄漏。
+- **修复浮窗抢占 PS 快捷键 / 误弹 WebView2 下载窗**：原生 C++ 新增跨线程 `SetParent` 焦点自动移交与 PS 主线程轻量鼠标钩子，点击 PS 图层面板/画布第一下、鼠标离开浮窗或动作执行完成后即自动交还键盘焦点给 PS（兼容色阶/曲线/另存为等模态弹窗），同时拦截 WebView2 浏览器快捷键弹窗（`Ctrl+J` 下载、`Ctrl+P` 打印、`Ctrl+S` 保存等）。
+- **彻底堵住 C 盘缓存泄漏**：修复回传时临时选区备份 `mask_*.bin`、选区抓参考图、重新绑定选区、选区蒙版抓取及自适应输入预览图 `preview_*.png` 未回收的问题。
+- **RunningHub 增强**：支持 `/openapi/v2/media/upload/binary` 与 `/task/openapi/upload` 自动回退记忆；修复 RunningHub 运行时忽略「发送最大尺寸」设置的问题（同步支持 `0` 原始尺寸）；透传 HTTP 非 200 的服务端报错原因。
+- **其他稳定性修复**：兼容关闭 PS「置入时始终创建智能对象」设置的回传；修复中转站返回 502/504 HTML 页被误判为状态不确定；复用提示词与保存新预设时自动剥离自适应对齐英文系统指令；补齐 RunningHub 与 ComfyUI 设置页「任务与启动」和「外观」之间的分隔线。
+
+### 3. 启动速度与高频操作体验全面升级
+- **启动提速 & 瘦身**：
+  - 210 个内置预设新增单文件聚合缓存 `presets-cache.json`（损坏自动回退单文件），冷启动从读 210 个文件降为读 1 个文件；
+  - 历史任务 `task.connection` 瘦身移除冗余模型目录（保留单任务计费信息，体积下降 80%+），仓库写盘复用内存快照省去重复读盘解析；
+  - 自定义背景图取消 20 MB 限制（支持最大 **200 MB** 原图），上传时自动压缩优化至长边 ≤ 1280px 并改用 Blob URL 渲染，大幅降低启动加载与显存占用；
+  - RunningHub 模块改为按需懒加载，不拖慢闭源模式冷启动。
+- **效率升级**：
+  - **分层清理任务**：清理弹窗新增实时统计的「仅清理失败/已取消任务」「清理 7 天前旧任务（保留近期）」「清空全部任务与本地缓存」三档选项；
+  - **失败任务一键重试**：失败 / 已取消 / 状态不确定任务卡片新增「一键重试」按钮，原地按原参数与原选区直接重跑；
+  - **高频快捷键**：提示词框与大图预览弹窗支持 **`Ctrl + Enter`** 分别触发直接生成与一键回传 PS。
 
 ## v0.2.26 更新内容（视觉改版 + 流畅度全面优化）
 
-### 1. Apple 风格视觉升级
-- **全新分层磨砂与圆角卡片体系**：引入 Apple 深色磨砂 / macOS 参数密度设计语言，采用 Inset Grouped 圆角分组卡片、细线边界、顶部微高光及平滑按压反馈；同步精调「经典蓝」「暖金」「石墨黑」「珍珠白」四套主题配色，并完整兼容“外观设置 → 自定义背景图”。
-- **顶部 Segmented Control 分段导航**：5 个工作区页签统一升级为紧凑单行分段胶囊控制器，状态指示清晰。
-- **精致控件细节**：iOS 风格绿色/主题胶囊开关、7px 加粗滑块轨道配悬浮白球滑钮、高光泽生成主按钮、圆角弹窗 Sheet 与统一样式关闭按钮；“提示词预设”页标题与可折叠费用摘要条、任务状态快速筛选栏一并精简到位。
-
-### 2. 界面交互与运行卡顿治理（零回归修复）
-- **消除输入与切页主线程卡顿**：为 `promptHasPreset()` 建立 `Set` 缓存索引，将每次击键、拖动滑杆与任务卡渲染时的 200+ 预设全量正则/JSON 比对从 $O(N \times M)$ 降为 $O(1)$ 查询。
-- **减少多余 DOM 与监听开销**：`StudioSelectMenu` 仅在展开下拉框时启用 `MutationObserver`、关闭立即断开；`renderModels` 复用 `Intl.Collator` 并按连接/收藏缓存 HTML；`renderThemes`、`renderSoundSettings`、`tab()` 及 `icons()` 全部按状态记忆与局部容器限定。
-- **消除 WebView2 滚动掉帧与后台冗余查询**：移除所有滚动列表卡片和吸顶栏上的高开销实时 `backdrop-filter` 与外投影，增加 `contain: layout style` 隔离重排；移除后台 2.5 秒定时轮询无用 PS `context` 的开销，并将 `workspace-drafts` 改为内存缓存免重复 `localStorage` JSON 解析。
-
-### 3. 功能细节修复与安全性能加固
-- **UI 可用性修复**：已收藏模型星标在未悬停时保持常驻可见；任务结果卡保留显示“已回传 / 已校色”状态徽章；恢复 RunningHub 提示词外层折叠开关；清理冗余无效 DOM 与样式补丁覆盖链。
-- **架构与启动/存储优化**：清理冗余无用备份文件显著瘦身；开启并发分批预设读取、状态写入合并节流、增量状态广播（预设未变时跳过全量传输）、双层缩略图/原图 Blob LRU 缓存、`rar-decoder.js` 按需懒加载与 WebView Bridge 最小权限收敛（`localOnly`）。
+- **全新 Apple 风格界面**：引入 iOS / macOS 磨砂卡片与分段胶囊导航，重调四套主题并适配自定义背景图；任务页新增可折叠费用摘要条与状态快速筛选，常驻收藏星标与回传/校色徽章。
+- **卡顿治理**：`promptHasPreset()` 索引缓存、按需挂载 `MutationObserver`、移除滚动层高开销 `backdrop-filter` 与后台冗余轮询、双层 Blob LRU 图片缓存及 WebView Bridge 权限收敛为 `localOnly`。
 
 ## v0.2.25 界面更新
 
